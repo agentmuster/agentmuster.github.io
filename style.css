@@ -356,3 +356,27 @@ footer {
     justify-self: center;
   }
 }
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.4px;
+}
+.overview {
+  margin-top: -24px;
+}
+.overview img {
+  border-color: #2c3626;
+}
+.section .wide {
+  margin: 0 0 28px;
+}
+.section .wide.loop,
+.section .wide.after {
+  margin: 28px 0 0;
+}
+.features code {
+  font-size: 13.5px;
+}

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Muster · Your agents' history and your work queue, in one place</title>
-  <meta name="description" content="Muster indexes your Claude Code, Codex and Pi sessions so you and your agents can pick any of them up, and puts the Teams requests and pull requests waiting on you beside them. Runs on your computer, works from your phone. MIT licensed." />
+  <title>Muster · A workspace for your coding agents</title>
+  <meta name="description" content="A workspace for your coding agents. Muster indexes your Claude Code, Codex and Pi sessions, brings in Teams requests, tickets and pull requests, and runs a coach that feeds your skills and lessons to the agent at the right step. Runs on your computer, works from your phone. MIT licensed." />
   <meta name="theme-color" content="#101216" />
   <link rel="canonical" href="https://agentmuster.io/" />
   <link rel="icon" href="/images/favicon.ico" sizes="any" />
@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://agentmuster.io/" />
-  <meta property="og:title" content="Muster · Your agents' history and your work queue, in one place" />
-  <meta property="og:description" content="Search every Claude Code, Codex and Pi session, carry on where one stopped, and handle Teams requests and pull requests beside them. Free and open source." />
+  <meta property="og:title" content="Muster · A workspace for your coding agents" />
+  <meta property="og:description" content="Search every Claude Code, Codex and Pi session, handle requests and pull requests beside them, and let a coach bring your skills and lessons in at the right step. Free and open source." />
   <meta property="og:image" content="https://agentmuster.io/images/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/style.css" />
@@ -22,7 +22,8 @@
   <header class="top">
     <a class="brand" href="/"><img src="/images/icon-192.png" alt="" width="32" height="32" /> Muster</a>
     <nav>
-      <a href="#history">How it works</a>
+      <a href="#coach">Coach</a>
+      <a href="#history">History</a>
       <a href="#install">Install</a>
       <a href="https://github.com/agentmuster/muster-modules">Modules</a>
       <a class="github" href="https://github.com/agentmuster/muster">GitHub</a>
@@ -32,11 +33,12 @@
   <main>
     <section class="hero">
       <div class="hero-text">
+        <p class="eyebrow">A workspace for your coding agents</p>
         <h1>Your agents' history and your work queue, <span>in one place.</span></h1>
         <p class="lead">
           Muster indexes every Claude Code, Codex and Pi session on your computer, so you can find what was decided last week and carry
-          on from there. The Teams requests and pull requests waiting on you sit beside them. New work runs through Pi, and all of it
-          works from your phone.
+          on from there. Teams requests, tickets and pull requests land beside them, and automations can work them for you. A coach
+          watches each run and brings in your skills and lessons at the right step. All of it works from your phone.
         </p>
         <div class="cta">
           <a class="button primary" href="#install">Install</a>
@@ -49,9 +51,60 @@
       </figure>
     </section>
 
-    <figure class="wide">
-      <img src="/images/desktop.webp" alt="Muster on a desktop: earlier sessions from Claude Code, Codex and Pi in the sidebar, and a Pi thread that found why an export dropped 64 accounts." width="1440" height="860" loading="lazy" />
+    <figure class="wide overview">
+      <picture>
+        <source srcset="/images/overview.webp" media="(prefers-reduced-motion: reduce)" />
+        <img src="/images/overview.svg" alt="Muster at the center of four parts. History and learnings: search every Pi, Claude Code and Codex session, and your corrections become lessons. Event Inbox and autonomous work: Teams messages, tickets and pull requests become requests that automations work on their own. Remote control and modules: drive the browser and merge pull requests from your phone, and add modules. Coach and learning loop: a dedicated model feeds skills and lessons to the working model at the right step, then scores whether they were followed." width="1600" height="900" />
+      </picture>
     </figure>
+
+    <section id="coach" class="section">
+      <div class="section-head">
+        <h2>A coach that knows your setup</h2>
+        <p>
+          Agents load skills, memory and rules files at the start of a session, then lose track of them deep in a long one. Muster runs
+          a second, dedicated model beside each agent it runs. The coach knows your lessons, every skill on your computer grouped by
+          project, and the AGENTS.md and CLAUDE.md rules of the projects the agent is working in, and brings in the one that fits at
+          the step where it matters.
+        </p>
+      </div>
+      <figure class="wide">
+        <img src="/images/coach.webp" alt="On the left, the agent's session: the skills and AGENTS.md it loaded at the start have been compacted away, a coach note suggesting a ticket CLI skill lands between two steps, and a git push to main is paused once because pull requests there target staging. On the right, the coach: it knows your lessons, every skill grouped by project, project rules and which projects the agent touches, and most of the time says nothing." width="1600" height="900" loading="lazy" />
+      </figure>
+      <div class="features">
+        <article>
+          <h3>Between steps, never in the way</h3>
+          <p>
+            Reviews run in the background after a few steps and right after compaction. A note is one suggestion with its reason, it
+            reaches the agent between steps, and the agent decides. Each topic comes up once per session.
+          </p>
+        </article>
+        <article>
+          <h3>A look before risky calls</h3>
+          <p>
+            Before a push, a deploy, an <code>rm -rf</code> or opening a page, the coach gets up to six seconds. If a lesson, rule or skill
+            shows the way you want it done, the call is paused once, and repeating it lets it run. If the coach is slow, nothing waits.
+          </p>
+        </article>
+        <article>
+          <h3>Learns from your corrections</h3>
+          <p>
+            Corrections you send in Muster, and the ones in your Claude Code, Codex and Pi sessions, can become lessons. Only ways of
+            working count, such as which tool to use or how to check work before reporting it. Feature requests stay with the task.
+          </p>
+        </article>
+        <article>
+          <h3>Scores its own advice</h3>
+          <p>
+            Every note is recorded as followed, ignored or overridden. The daily learning run sharpens lessons that keep missing and
+            retires ones that no longer hold. It never changes lessons you wrote. All of it is in Learnings.
+          </p>
+        </article>
+      </div>
+      <figure class="wide loop">
+        <img src="/images/learning-loop.webp" alt="The learning loop: you correct the agent, it becomes a lesson, the coach uses it on a later task, and every note is scored as followed, ignored or overridden. Feature requests and one-off instructions are not lessons." width="1600" height="900" loading="lazy" />
+      </figure>
+    </section>
 
     <section id="history" class="section">
       <div class="section-head">
@@ -87,6 +140,9 @@
           </p>
         </article>
       </div>
+      <figure class="wide after">
+        <img src="/images/desktop.webp" alt="Muster on a desktop: earlier sessions from Claude Code, Codex and Pi in the sidebar, and a Pi thread that found why an export dropped 64 accounts." width="1440" height="860" loading="lazy" />
+      </figure>
     </section>
 
     <section id="work" class="section">
@@ -94,7 +150,8 @@
         <h2>The work waiting for you, beside it</h2>
         <p>
           Modules bring work in from the tools you already use. Install them from the app, or
-          <a href="https://github.com/agentmuster/muster-modules">write your own</a> in TypeScript.
+          <a href="https://github.com/agentmuster/muster-modules">write your own</a> in TypeScript. Automations can pick work up on
+          their own, on a schedule or when a request or ticket arrives, and either do it or prepare it for you.
         </p>
       </div>
       <div class="duo">
@@ -147,8 +204,8 @@
       <article>
         <h2>On your computer</h2>
         <p>
-          Muster, the index and your threads stay on your machine. There's no Muster account or server. Model requests go to the
-          provider you set up in Pi.
+          Muster, the index and your threads stay on your machine. There's no Muster account or server. Model requests, the coach's
+          included, go to the provider you set up in Pi.
         </p>
       </article>
       <article>
