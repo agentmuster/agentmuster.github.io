@@ -17,8 +17,23 @@
   <meta property="og:image" content="https://agentmuster.io/images/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/crew-demo.css" />
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-meet" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 0 0-4V6H3z"/></symbol>
+</svg>
+<template id="crew-sources">
+  <div class="sources">
+    <div class="src" data-src="teams"><svg><use href="#i-chat"/></svg><span>Teams</span></div>
+    <div class="src" data-src="mail"><svg><use href="#i-mail"/></svg><span>Email</span></div>
+    <div class="src" data-src="meet"><svg><use href="#i-meet"/></svg><span>Meeting</span></div>
+    <div class="src" data-src="ticket"><svg><use href="#i-ticket"/></svg><span>Ticket</span></div>
+  </div>
+</template>
   <header class="top">
     <a class="brand" href="/"><img src="/images/icon-192.png" alt="" width="32" height="32" /> Muster</a>
     <nav>
@@ -43,7 +58,6 @@
         </p>
         <div class="cta">
           <a class="button primary" href="#install">Install</a>
-          <a class="button" href="/story" data-goatcounter-click="story">See how it works</a>
           <a class="button" href="https://github.com/agentmuster/muster" data-goatcounter-click="github">GitHub</a>
         </div>
         <p class="small">Free to use, source available. Runs on your Mac; Linux is untested.</p>
@@ -69,7 +83,6 @@
         <h2>Toolsmith</h2>
         <p>Makes the next run cheaper by fixing the skills and scripts agents keep tripping over.</p>
       </article>
-      <a class="crew-story" href="/story" data-goatcounter-click="story">Watch one request go from ticket to merge →</a>
     </section>
 
     <section id="dispatcher" class="section">
@@ -79,6 +92,30 @@
           Modules bring in Teams chats, Outlook email, Fathom meeting action items and tickets. The Dispatcher reads each message as
           part of its conversation, so a "yes" or "Correct" is read as the answer to what came before it, including your own replies.
         </p>
+      </div>
+      <div class="crew-demo" data-scene="dispatcher">
+        <div class="ba">
+          <div class="panel before" data-side="before">
+            <span class="tag">Without Muster</span>
+            <div class="stack">
+              <slot-sources></slot-sources>
+              <div class="node" data-you>You<small>copy · paste</small></div>
+              <div class="term" data-term><div class="bar"><span>claude</span><span data-status>new session</span></div></div>
+              <div class="meter">Pasted by hand<b data-count>0</b></div>
+            </div>
+            <p class="pcap" data-cap></p>
+          </div>
+          <div class="panel after" data-side="after">
+            <span class="tag">With Muster</span>
+            <div class="stack">
+              <slot-sources></slot-sources>
+              <div class="node hub" data-hub>Dispatcher<span class="badge" data-badge></span></div>
+              <div class="card ghost" data-thread><h4>Fix the nightly export <span>agent working</span></h4><div class="items" data-items></div></div>
+              <div class="card held" data-held><h4>Held until someone decides</h4><div class="items" data-helditems></div></div>
+            </div>
+            <p class="pcap" data-cap></p>
+          </div>
+        </div>
       </div>
       <div class="features">
         <article>
@@ -122,9 +159,30 @@
           the step where it matters.
         </p>
       </div>
-      <figure class="wide">
-        <img src="/images/coach.webp" alt="On the left, the agent's session: the skills and AGENTS.md it loaded at the start have been compacted away, a coach note suggesting a ticket CLI skill lands between two steps, and a git push to main is paused once because pull requests there target staging. On the right, the coach: it knows your lessons, every skill grouped by project, project rules and which projects the agent touches, and most of the time says nothing." width="1600" height="900" loading="lazy" />
-      </figure>
+      <div class="crew-demo" data-scene="coach">
+        <div class="ba">
+          <div class="panel before" data-side="before">
+            <span class="tag">Without Muster</span>
+            <div class="stack">
+              <div class="term" data-term><div class="bar"><span>agent run</span><span>fix nightly export</span></div></div>
+              <div class="bubble" data-bubble>You, again: “Add a test for accounts with no region. And pull requests go to staging.”<small>The same correction as last week</small></div>
+            </div>
+            <p class="pcap" data-cap></p>
+          </div>
+          <div class="panel after" data-side="after">
+            <span class="tag">With Muster</span>
+            <div class="stack">
+              <div class="term" data-term><div class="bar"><span>agent run</span><span>fix nightly export</span></div></div>
+              <div class="coach">
+                <h4>Coach</h4>
+                <div class="note" data-n1>Your lesson: add a test for accounts with no region.<small>Learned from your correction last week</small></div>
+                <div class="note stop" data-n2>Paused once: pull requests here target staging.<small>From the project's rules</small></div>
+              </div>
+            </div>
+            <p class="pcap" data-cap></p>
+          </div>
+        </div>
+      </div>
       <div class="features">
         <article>
           <h3>Between steps, never in the way</h3>
@@ -167,6 +225,39 @@
           Agents repeat the same work and trip over the same gaps in your skills. The Toolsmith reads finished runs and proposes
           fixes. It never installs anything on its own.
         </p>
+      </div>
+      <div class="crew-demo" data-scene="toolsmith">
+        <p class="scene-note">This scene shows where the Toolsmith is going: repeated work becoming one tested command. What it does today is in the cards below.</p>
+        <div class="ba">
+          <div class="panel before" data-side="before">
+            <span class="tag">Without Muster</span>
+            <div class="stack">
+              <div class="runs" data-runs>
+                <div class="run"><span>Monday</span><div class="steps"></div></div>
+                <div class="run"><span>Wednesday</span><div class="steps"></div></div>
+                <div class="run"><span>Friday</span><div class="steps"></div></div>
+                <div class="run"><span>Next Monday</span><div class="steps"></div></div>
+              </div>
+              <div class="meter">Steps over four runs<b data-total>0</b></div>
+            </div>
+            <p class="pcap" data-cap></p>
+          </div>
+          <div class="panel after" data-side="after">
+            <span class="tag">With Muster</span>
+            <div class="stack">
+              <div class="runs" data-runs>
+                <div class="run"><span>Monday</span><div class="steps"></div></div>
+                <div class="run"><span>Wednesday</span><div class="steps"></div></div>
+                <div class="run"><span>Friday</span><div class="steps"></div></div>
+              </div>
+              <div class="propose" data-propose><p>Same 18 steps in 3 sessions. Turn them into a command?</p><button class="btn" data-approve>Approve</button><button class="btn ghost">Not now</button></div>
+              <div class="cmd" data-cmd>$ logs-query export --since 1h <span># tested</span></div>
+              <div class="run" data-next style="opacity:0; transition: opacity .4s"><span>Next Monday</span><div class="steps one"><i></i></div></div>
+              <div class="meter">Steps over four runs<b data-total>0</b></div>
+            </div>
+            <p class="pcap" data-cap></p>
+          </div>
+        </div>
       </div>
       <div class="features">
         <article>
@@ -330,6 +421,7 @@
       <a href="https://github.com/agentmuster/muster/blob/main/SECURITY.md">Security</a>
     </nav>
   </footer>
+  <script src="/crew-demo.js"></script>
   <script>
     for (const button of document.querySelectorAll('[data-copy]')) {
       button.addEventListener('click', async () => {

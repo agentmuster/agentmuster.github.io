@@ -411,11 +411,6 @@ footer {
   color: #b9c2cc;
   font-size: 15.5px;
 }
-.crew-story {
-  grid-column: 1 / -1;
-  justify-self: start;
-  font-weight: 600;
-}
 .features article.next {
   border-style: dashed;
 }
