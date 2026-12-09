@@ -67,6 +67,25 @@
       </figure>
     </section>
 
+    <section id="install" class="install">
+      <h2>Install</h2>
+      <div class="command">
+        <pre><code id="install-command">curl -fsSL https://agentmuster.io/install.sh | bash</code></pre>
+        <button type="button" class="copy" data-copy="install-command">Copy</button>
+      </div>
+      <p>
+        You need macOS, git, Node 22.23 or later, Python 3.9 or later, and the
+        <a href="https://www.npmjs.com/package/@earendil-works/pi-coding-agent">Pi</a> CLI signed in to a model provider.
+        The installer checks for them first and tells you what's missing; it doesn't install them for you.
+      </p>
+      <p>
+        It sets Muster up in <code>~/.muster</code>, starts it at login and prints the address,
+        <code>http://127.0.0.1:47831</code>. Run it again to update. The
+        <a href="https://github.com/agentmuster/muster/blob/main/install.sh">script</a> is on GitHub if you'd like to read it first, and the
+        <a href="https://github.com/agentmuster/muster#readme">README</a> covers sign-in, remote access and modules.
+      </p>
+    </section>
+
     <section id="crew" class="crew" aria-label="The crew">
       <article>
         <p class="role">Before the job</p>
@@ -382,24 +401,6 @@
       </article>
     </section>
 
-    <section id="install" class="install">
-      <h2>Install</h2>
-      <div class="command">
-        <pre><code id="install-command">curl -fsSL https://agentmuster.io/install.sh | bash</code></pre>
-        <button type="button" class="copy" data-copy="install-command">Copy</button>
-      </div>
-      <p>
-        You need macOS, git, Node 22.23 or later, Python 3.9 or later, and the
-        <a href="https://www.npmjs.com/package/@earendil-works/pi-coding-agent">Pi</a> CLI signed in to a model provider.
-        The installer checks for them first and tells you what's missing; it doesn't install them for you.
-      </p>
-      <p>
-        It sets Muster up in <code>~/.muster</code>, starts it at login and prints the address,
-        <code>http://127.0.0.1:47831</code>. Run it again to update. The
-        <a href="https://github.com/agentmuster/muster/blob/main/install.sh">script</a> is on GitHub if you'd like to read it first, and the
-        <a href="https://github.com/agentmuster/muster#readme">README</a> covers sign-in, remote access and modules.
-      </p>
-    </section>
 
     <section class="modules">
       <h2>Write a module</h2>
